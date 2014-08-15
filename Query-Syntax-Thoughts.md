@@ -19,7 +19,7 @@ RealmPropertyList   employees = Person.getPropertyList("employees");
 
 
 // get the first matching object
-Person john = Person.findFirst(name.eq("John"));
+Person john = Person.find(name.eq("John"));
 
 // get all matcing objects (with multiple conditions)
 RealmList<Person> teens = Person.where(age.gt(13).and(age.lt(19)));
