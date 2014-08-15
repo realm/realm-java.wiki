@@ -12,10 +12,10 @@ Here is a suggestion on how the equivalent syntax could look in Java:
 
 ```java
 // Get query accessors for properties
-RealmPropertyString name = Person.getPropertyString("name");
-RealmPropertyInt    age  = Person.getPropertyInt("age");
-RealmPropertyObject boss = Person.getPropertyObject("boss");
-RealmPropertyList   employees = Person.getPropertyList("employees");
+StringProperty name = Person.stringProperty("name");
+intProperty    age  = Person.intProperty("age");
+ObjectProperty boss = Person.objectProperty("boss");
+ListProperty   employees = Person.listProperty("employees");
 
 
 // get the first matching object
@@ -46,4 +46,13 @@ RealmList<Person> avgAge = Person.where(employees.where(sex.eq("male")).avg(age)
 RealmList<Person> youngEmployees = john.getEmplyees().where(age.lt(25));
 ```
 
-The main drawback of this syntax is that getting the property accessors is an annoying bit of boilerplate code. In dynamic languages we can just add them as class properties so you can get them with the most obvious syntax: `Person.age`. But that is hard in Java (unless we also generate the user facing classes). It would be really nice if we could find a way to simplify it.
+The main drawback of this syntax is that getting the property accessors is an annoying bit of boilerplate code. In dynamic languages we can just add them as class properties so you can get them with the most obvious syntax. So instead of:
+```java
+IntProperty age = Person.intProperty("age");
+```
+You can just do:
+```python
+age = Person.age
+```
+
+But that is hard in Java (unless we also generate the user facing classes). It would be really nice if we could find a way to simplify it and make the syntax more lightweight.
