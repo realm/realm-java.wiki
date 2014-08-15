@@ -1,3 +1,5 @@
+### Fluent vs Expresion based query syntax
+
 Our old interface used a [fluent interface](http://en.wikipedia.org/wiki/Fluent_interface) for the query syntax. It was pretty easy to use and readable, but it had few limitations:
 
 * Dependent on (user facing) generated classes for type safety.
@@ -7,6 +9,8 @@ Our old interface used a [fluent interface](http://en.wikipedia.org/wiki/Fluent_
 * Readability resale suffers as soon as the queries get moderately complex.
 
 To get around these limitations, the core now supports an expression syntax. This uses the concept of property objects (column objects in core parlance), which you can use as building block for query expressions.
+
+### Expression syntax example
 
 Here is a suggestion on how the equivalent syntax could look in Java:
 
@@ -45,6 +49,8 @@ RealmList<Person> avgAge = Person.where(employees.where(sex.eq("male")).avg(age)
 // queries on RealmLists (so you only search for objects that are members of this list)
 RealmList<Person> youngEmployees = john.getEmplyees().where(age.lt(25));
 ```
+
+### Drawbacks
 
 The main drawback of this syntax is that getting the property accessors is an annoying bit of boilerplate code. In dynamic languages we can just add them as class properties so you can get them with the most obvious syntax. So instead of:
 ```java
