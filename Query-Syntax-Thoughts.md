@@ -62,3 +62,6 @@ age = Person.age
 ```
 
 But that is hard in Java (unless we also generate the user facing classes). It would be really nice if we could find a way to simplify it and make the syntax more lightweight.
+
+### Alternative and-syntax
+What if "and" worked like this: `RealmList<Person> teens = Person.where(and(age.gt(13), age.lt(19)));`
