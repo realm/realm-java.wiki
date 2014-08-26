@@ -63,5 +63,29 @@ age = Person.age
 
 But that is hard in Java (unless we also generate the user facing classes). It would be really nice if we could find a way to simplify it and make the syntax more lightweight.
 
+### Evaluating syntax from other java databases
+
+**OhmDB:**
+
+In OhmDB, they use a `QueryHelper` method to create an intermediate object that contains all the properties for use as identifiers within the query:
+
+```java
+User u = users.queryHelper();
+
+users.where(u.fullName).eq("Bella Santorini").and("age", int.class).gte(20).print();
+```
+
+**GreenDAO:**
+
+In GreenDAO everything is pre-generated classes (not from annotations, but from an external code generator). So they add a sub object called `Properties` with accessors for individual properties:
+
+```java
+List joes = userDao.queryBuilder().where(Properties.FirstName.eq("Joe")).list();
+```
+
+----
+
+## Discussion
+
 ### Alternative and-syntax
 What if "and" worked like this: `RealmList<Person> teens = Person.where(and(age.gt(13), age.lt(19)));`
