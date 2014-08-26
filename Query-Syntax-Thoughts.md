@@ -77,7 +77,7 @@ users.where(u.fullName).eq("Bella Santorini").and("age", int.class).gte(20).prin
 
 **GreenDAO:**
 
-In GreenDAO everything is pre-generated classes (not from annotations, but from an external code generator). So they add a sub object called `Properties` with accessors for individual properties:
+In GreenDAO everything is based on pre-generated classes (not from annotations, but from an external code generator). So they add a sub object called `Properties` with accessors for individual properties:
 
 ```java
 List joes = userDao.queryBuilder().where(Properties.FirstName.eq("Joe")).list();
