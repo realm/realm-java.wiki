@@ -3,47 +3,58 @@
 Realm data models are defined by implementing a traditional Java Bean (http://en.wikipedia.org/wiki/Java_Bean)
 
 ```java
-public class User {
+public class User extends RealmObject {
     // Properties
     private int id;
     private String name;
+    private int age;
     private String email;
 
     // Getters and Setters
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public int getAge(int age) { return age; }
+    public void setAge(int age) { this.age = age; }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 }
 ```
+
+Some magic will generate proxy classes which access the core database.
 
 These objects should be instantiated from the Realm using the `create()` method
 
 ## Instantiating a Realm
 
-To get started with realm we create a new instance of a Realm
+To get started with realm we create a new instance of a Realm (filename `default.realm`):
 
 ```java
-Realm realm = new Realm(context);
+Realm realm = new Realm(this.getFilesDir());
+```
+
+Or specify a particular Realm:
+
+```java
+Realm realm = new Realm(this.getFilesDir(), "allmymovies.realm");
+```
+
+
+## Transactions
+Read operations are implicit, but  all write operations must be wrapped in write transactions to work
+
+```java
+try {
+    realm.beginWrite();
+
+    //... do writes here ...
+
+    realm.commit();
+} catch(Throwable t) {
+    throw t.printStackTrace();
+}
 ```
 
 ## Adding Objects
@@ -71,23 +82,7 @@ User user = new User();
 user.setId(0);
 user.setName("John");
 user.setEmail("john@corporation.com");
-
 user = realm.add(user);
-```
-
-## Transactions
-All write operations must be wrapped in write transactions to work
-
-```java
-try {
-    realm.beginWrite();
-
-    //... do writes here ...
-
-    realm.commit();
-} catch(Throwable t) {
-    realm.rollback();
-}
 ```
 
 ## Querying
@@ -100,7 +95,25 @@ To find all users named "John" you would write
 RealmList<User> result = realm.where(User.class).equalTo("name", "John").findAll();
 ```
 
-This gives you a new RealmList, of users with the name John
+This gives you a new `RealmList`, of users with the name John. Objects are not copied - we have a reference only.
+
+A `RealmList` has also various aggregation methods:
+
+```java
+double average = result.average("age");
+double sum     = result.sum("age");
+```
+
+and you can sort a list and get a new list:
+
+```java
+RealmList<User> sortedUsers = result.sort("name");
+```
+or even remove all objects found:
+
+```java
+result.clear();
+```
 
 ## Iterating through Objects
 
@@ -109,7 +122,7 @@ To make a run through all objects in a RealmList you can use a traditional for l
 ```java
 for (int i = 0; i < result.size(); i++) {
     User u = result.get(i);
-    //... do something with the object ...
+    // ... do something with the object ...
 }
 ```
 
@@ -117,15 +130,74 @@ Or you can take advantage of Iterable
 
 ```java
 for (User u : result) {
-    //... do something with the object ...
+    // ... do something with the object ...
 }
 ```
 
+## Notifications
+
+You can add listener which is executed when a Realm is changed (by another thread or process):
+
+```java
+realm.addChangeListener(new RealmChangeListener() {
+    @Override
+    public void onChange() {
+        realm.refresh(); // get all the updates
+        // ... do something with the updates (UI, etc.) ...
+    }
+});
+```
+
+You can easily close all listeners:
+
+```java
+realm.removeAllChangeListeners();
+```
+
+## Linking objects
+
+You can relate objects using links. First a simple data model (a contact can have 0, 1, or more phone numbers):
+
+```java
+public class Phone extends RealmObject {
+    private String number;
+    // ... setters and getters left out
+}
+
+public class Contact extends RealmObject {
+    private String name;
+    private RealmList<Phone> phones;
+    // ... setters and getters left out
+}
+```
+
+Adding a contact with two phones:
+```java
+realm.beginWrite();
+Contact contact = new Contact();
+contact.name = "John Doe";
+
+Phone phone1 = new Phone();
+phone1.number = "555-1234-567";
+contact.phones.add(phone1);
+
+Phone phone2 = new Phone();
+phone2.number = "555-765-4321";
+contact.phones.add(phone2);
+
+realm.add(contact);
+realm.commit();
+```
+
+
 ## TODO
 
-* Data models with LinkLists
-* Notifications
+* Query with link models
+* Migration
+
 
 ----
 
 # Discussion
+
+See https://docs.google.com/a/realm.io/spreadsheets/d/1CeijgXKyquK8Ciu6X7FKjE8gBnfU9zzuogU89AS8yZk/edit#gid=0 for a comparison between current Android/Java binding and Cocoa binding.
