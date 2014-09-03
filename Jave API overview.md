@@ -89,13 +89,19 @@ user = realm.add(user);
 
 A benefit to using Realm is that you get access to a fast query interface
 
-To find all users named "John" you would write (
+To find all users named "John" you would write
 
 ```java
 RealmList<User> result = realm.where(User.class).equalTo("name", "John").findAll();
 ```
 
 This gives you a new `RealmList`, of users with the name John. Objects are not copied - we have a reference only.
+
+A more complex query
+
+```java
+RealmList<User> result = realm.where(User.class).greaterThan("age", 10).equalTo("name", "John").findAll();
+```
 
 A `RealmList` has also various aggregation methods:
 
@@ -113,6 +119,13 @@ or even remove all objects found:
 
 ```java
 result.clear();
+```
+
+Nested queries
+
+```java
+RealmList<User> teenagers = Realm.where(User.class).between("age", 13, 20).findAll();
+RealmList<User> johns = teenagers.where().equalTo("name", "John").findAll();
 ```
 
 ## Iterating through Objects
@@ -218,10 +231,10 @@ realm.commit();
 
 ### Missing (compared to Cocoa)
 
-* addObjectFromArray
-* deleteObjects
-* autorefresh
-* read-only
+* addObjectFromArray (suggested rename: add)
+* deleteObjects (suggested rename: remove)
+* autorefresh (property)
+* read-only (property)
 
 
 ## RealmObject
@@ -233,14 +246,14 @@ realm.commit();
 
 ### Missing (compared to Cocoa)
 
-* allObjects (currently: Realm.allObjects)
-* allObjectsInRealm
-* createInDefaultRealmWithObject
-* createInRealm:withObject
+* allObjects (currently: Realm.allObjects; suggested rename: all)
+* allObjectsInRealm (suggested rename: all)
+* createInDefaultRealmWithObject (suggested rename: create)
+* createInRealm:withObject (suggested rename: create)
 * defaultPropertyValues
 * ignoredProperties
-* objectsInRealm:where
-* objectsWhere
+* objectsInRealm:where (suggested rename: where)
+* objectsWhere (suggested rename: where)
 * JSONString
 
 ## RealmList
@@ -257,21 +270,19 @@ realm.commit();
 
 * where
 * JSONString
-* addObject
-* addObjectFromArray
-* arraySortForProperty:ascending
-* averageOfProperty
+* addObject (suggested rename: add)
+* addObjectFromArray (suggested rename: add)
+* arraySortForProperty:ascending (suggested rename: sort)
+* averageOfProperty (suggested rename: average)
 * indexOfObject
 * indexOfObjectWhere
-* insertObject:atIndex
-* maxOfProperty
-* minOfProperty
+* insertObject:atIndex (suggested rename: insert)
+* maxOfProperty (suggested functionality: return object; suggested rename: max)
+* minOfProperty (suggested functionality: return object; suggested rename: min)
 * removeLastObject
-* replaceObjectAtIndex:withObject
-* sumOfProperty
+* replaceObjectAtIndex:withObject (suggested rename: replace)
+* sumOfProperty (suggested rename: sum)
 
 ----
 
 # Discussion
-
-See https://docs.google.com/a/realm.io/spreadsheets/d/1CeijgXKyquK8Ciu6X7FKjE8gBnfU9zzuogU89AS8yZk/edit#gid=0 for a comparison between current Android/Java binding and Cocoa binding.
