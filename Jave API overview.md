@@ -122,6 +122,11 @@ for (User u : result) {
 }
 ```
 
+## TODO
+
+* Data models with LinkLists
+* Notifications
+
 ----
 
 # Discussion
