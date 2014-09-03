@@ -38,7 +38,7 @@ public class User {
 
 These objects should be instantiated from the Realm using the `create()` method
 
-## Instatiating a Realm
+## Instantiating a Realm
 
 To get started with realm we create a new instance of a Realm
 
