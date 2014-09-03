@@ -88,4 +88,7 @@ List joes = userDao.queryBuilder().where(Properties.FirstName.eq("Joe")).list();
 ## Discussion
 
 ### Alternative and-syntax
-What if "and" worked like this: `RealmList<Person> teens = Person.where(and(age.gt(13), age.lt(19)));`
+
+@rrrlasse : What if "and" worked like this: `RealmList<Person> teens = Person.where(and(age.gt(13), age.lt(19)));`
+
+@astigsen : I am not sure it will be a good idea to create a standalone `and()` method. It is such a generic name that you never know if it will conflict with someone else's usage.
