@@ -108,7 +108,7 @@ This gives you a new RealmList, of users with the name John
 To make a run through all objects in a RealmList you can use a traditional for loop
 
 ```java
-for(int i = 0; i < result.size(); i++) {
+for (int i = 0; i < result.size(); i++) {
     User u = result.get(i);
     //... do something with the object ...
 }
@@ -117,7 +117,11 @@ for(int i = 0; i < result.size(); i++) {
 Or you can take advantage of Iterable
 
 ```java
-for(User u : result) {
+for (User u : result) {
     //... do something with the object ...
 }
 ```
+
+----
+
+# Discussion
