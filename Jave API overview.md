@@ -5,9 +5,9 @@ Realm data models are defined by implementing a traditional Java Bean (http://en
 ```java
 public class User extends RealmObject {
     // Properties
-    private int id;
+    private int    id;
     private String name;
-    private int age;
+    private int    age;
     private String email;
 
     // Getters and Setters
@@ -15,10 +15,10 @@ public class User extends RealmObject {
     public void   setId(int id) { this.id = id; }
     public String getName() { return name; }
     public void   setName(String name) { this.name = name; }
-    public String getEmail() { return email; }
-    public void   setEmail(String email) { this.email = email; }
     public int    getAge(int age) { return age; }
     public void   setAge(int age) { this.age = age; }
+    public String getEmail() { return email; }
+    public void   setEmail(String email) { this.email = email; }
 }
 ```
 
