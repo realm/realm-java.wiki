@@ -198,6 +198,35 @@ realm.commit();
 
 ----
 
+# Classes and methods
+
+## Realm
+
+* constructor (to open realm files)
+* setDefaultDurability
+* add (an object)
+* beginWrite
+* commit
+* remove (an object; using an index)
+* addChangeListener
+* removeChangeListener
+* removeAllChangeListeners
+* refresh
+* ensureRealmAtVersion
+* setVersion
+* getVersion
+
+### Missing (compared to Cocoa)
+
+* addObjectFromArray
+* deleteObjects
+* autorefresh
+* read-only
+
+
+
+----
+
 # Discussion
 
 See https://docs.google.com/a/realm.io/spreadsheets/d/1CeijgXKyquK8Ciu6X7FKjE8gBnfU9zzuogU89AS8yZk/edit#gid=0 for a comparison between current Android/Java binding and Cocoa binding.
