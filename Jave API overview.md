@@ -89,7 +89,7 @@ user = realm.add(user);
 
 A benefit to using Realm is that you get access to a fast query interface
 
-To find all users named "John" you would write
+To find all users named "John" you would write (
 
 ```java
 RealmList<User> result = realm.where(User.class).equalTo("name", "John").findAll();
@@ -224,6 +224,51 @@ realm.commit();
 * read-only
 
 
+## RealmObject
+
+* realmGetRow
+* realmSetRow
+* getClass
+* class
+
+### Missing (compared to Cocoa)
+
+* allObjects (currently: Realm.allObjects)
+* allObjectsInRealm
+* createInDefaultRealmWithObject
+* createInRealm:withObject
+* defaultPropertyValues
+* ignoredProperties
+* objectsInRealm:where
+* objectsWhere
+* JSONString
+
+## RealmList
+
+* size
+* getClass
+* first
+* last
+* get
+* clear
+* remove
+
+### Missing
+
+* where
+* JSONString
+* addObject
+* addObjectFromArray
+* arraySortForProperty:ascending
+* averageOfProperty
+* indexOfObject
+* indexOfObjectWhere
+* insertObject:atIndex
+* maxOfProperty
+* minOfProperty
+* removeLastObject
+* replaceObjectAtIndex:withObject
+* sumOfProperty
 
 ----
 
