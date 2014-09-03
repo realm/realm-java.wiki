@@ -36,7 +36,7 @@ public class User {
 }
 ```
 
-These objects should be instantiated from the Realm using the create() method
+These objects should be instantiated from the Realm using the `create()` method
 
 ## Instatiating a Realm
 
