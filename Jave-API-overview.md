@@ -5,20 +5,23 @@ Realm data models are defined by implementing a traditional Java Bean (http://en
 ```java
 public class User extends RealmObject {
     // Properties
-    private int    id;
-    private String name;
-    private int    age;
-    private String email;
+    private String          name;
+    private int             age;
+    private String          email;
+    private User            boss;
+    private RealmList<User> friends;
 
     // Getters and Setters
-    public int    getId() { return id; }
-    public void   setId(int id) { this.id = id; }
     public String getName() { return name; }
     public void   setName(String name) { this.name = name; }
     public int    getAge(int age) { return age; }
     public void   setAge(int age) { this.age = age; }
     public String getEmail() { return email; }
     public void   setEmail(String email) { this.email = email; }
+    public User   getBoss() { return boss; }
+    public void   setBoss(Boss boss) { this.boss = boss; }
+    public RealmList<User> getFriends() { return friends; }
+    public void   setFriends(RealmList<User> friends) { this.friends = friends; }
 }
 ```
 
@@ -67,7 +70,6 @@ User user = realm.create(User.class);
 This gives us a new User instance, which we can populate with data
 
 ```java
-user.setId(0);
 user.setName("John");
 user.setEmail("john@corporation.com");
 ```
@@ -78,7 +80,6 @@ An alternative to this would be to add an already existing object to the Realm
 
 ```java
 User user = new User();
-user.setId(0);
 user.setName("John");
 user.setEmail("john@corporation.com");
 user = realm.add(user);
