@@ -3,6 +3,7 @@
 Realm data models are defined by implementing a traditional Java Bean (http://en.wikipedia.org/wiki/Java_Bean)
 
 ```java
+@RealmClass
 public class User extends RealmObject {
     // Properties
     private String          name;
@@ -25,9 +26,9 @@ public class User extends RealmObject {
 }
 ```
 
-Some magic will generate proxy classes which access the core database.
+The @RealmClass annotation associates the class with an auto generated proxy class, which is used by the Realm to access the core database.
 
-These objects should be instantiated from the Realm using the `create()` method
+Realm backed objects must be instantiated from the Realm using the `create()` method
 
 ## Instantiating a Realm
 
@@ -61,7 +62,7 @@ try {
 
 ## Adding Objects
 
-To add a new object to the Realm, we instantiate it through the Realm
+To add a new object to the Realm, it must be instantiated through the Realm
 
 ```java
 User user = realm.create(User.class);
@@ -172,11 +173,13 @@ realm.removeAllChangeListeners();
 You can relate objects using links. First a simple data model (a contact can have 0, 1, or more phone numbers):
 
 ```java
+@RealmClass
 public class Phone extends RealmObject {
     private String number;
     // ... setters and getters left out
 }
 
+@RealmClass
 public class Contact extends RealmObject {
     private String name;
     private RealmList<Phone> phones;
@@ -286,3 +289,15 @@ realm.commit();
 ----
 
 # Discussion
+
+Should the query example:
+
+RealmList<User> result = realm.where(User.class).greaterThan("age", 10).equalTo("name", "John").findAll();
+
+not read:
+
+RealmList<User> result = User.where.....
+
+
+
+
