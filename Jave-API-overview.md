@@ -75,19 +75,6 @@ user.setName("John");
 user.setEmail("john@corporation.com");
 ```
 
-### Alternative way of adding objects
-
-An alternative to this would be to add an already existing object to the Realm
-
-```java
-User user = new User();
-user.setName("John");
-user.setEmail("john@corporation.com");
-user = realm.add(user);
-```
-
-Please note that the original user object is cloned during add, and it is therefore mandatory to reassign the user object after adding it to the Realm. 
-
 ## Querying
 
 A benefit to using Realm is that you get access to a fast query interface
