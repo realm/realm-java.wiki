@@ -193,7 +193,7 @@ contact.phones.add(phone2);
 realm.add(contact);
 realm.commit();
 ```
-
+!!!! Above is wrong - can't use add() - rewrite!
 
 ## TODO
 
