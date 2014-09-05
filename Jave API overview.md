@@ -218,6 +218,9 @@ realm.commit();
 
 # Classes and methods
 
+In the sections below you find a status of the current implementation, and a comparison with the Objective C interface. **This is not a specification of the API.**
+
+
 ## Realm
 
 * constructor (to open realm files)
@@ -299,7 +302,6 @@ RealmList<User> result = realm.where(User.class).greaterThan("age", 10).equalTo(
 not read:
 
 RealmList<User> result = User.where.....
-
 
 
 
