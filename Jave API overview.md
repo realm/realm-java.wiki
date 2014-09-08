@@ -291,9 +291,7 @@ not read:
 
 RealmList<User> result = User.where.....
 
-@astigsen:
-
-Yes it should. This page is stuck somewhere between summarizing what the interface looks like now, and how we would like it to end up. The `realm.where(User.class)` syntax is how it is now. We definitely want to transition towards the the model centric approach as soon as possible.
+@astigsen: Yes it should. This page is stuck somewhere between summarizing what the interface looks like now, and how we would like it to end up. The `realm.where(User.class)` syntax is how it is now. We definitely want to transition towards the the model centric approach as soon as possible.
 
 
 
