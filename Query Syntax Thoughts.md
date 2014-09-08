@@ -47,7 +47,7 @@ RealmList<Person> avgAge = Person.where(age.from(employees.where(sex.eq("male"))
 
 
 // queries on RealmLists (so you only search for objects that are members of this list)
-RealmList<Person> youngEmployees = john.getEmplyees().where(age.lt(25));
+RealmList<Person> youngEmployees = john.getEmployees().where(age.lt(25));
 ```
 
 ### Aggregates
@@ -62,6 +62,9 @@ int sumAge = age.sum();
 int minAge = age.min();
 int maxAge = age.max();
 double averageAge = age.avg();
+
+// Doing aggregates on specific RealmLists
+int avgEmployeeAge = age.from(john.getEmployees()).avg();
 ```
 
 ### Drawbacks
