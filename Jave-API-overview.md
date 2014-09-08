@@ -282,6 +282,7 @@ In the sections below you find a status of the current implementation, and a com
 
 # Discussion
 
+@LarsFrid:
 Should the query example:
 
 RealmList<User> result = realm.where(User.class).greaterThan("age", 10).equalTo("name", "John").findAll();
@@ -289,6 +290,10 @@ RealmList<User> result = realm.where(User.class).greaterThan("age", 10).equalTo(
 not read:
 
 RealmList<User> result = User.where.....
+
+@astigsen:
+
+Yes it should. This page is stuck somewhere between summarizing what the interface looks like now, and how we would like it to end up. The `realm.where(User.class)` syntax is how it is now. We definitely want to transition towards the the model centric approach as soon as possible.
 
 
 
