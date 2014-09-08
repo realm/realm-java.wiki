@@ -17,7 +17,7 @@ Here is a suggestion on how the equivalent syntax could look in Java:
 ```java
 // Get query accessors for properties
 StringProperty name = Person.stringProperty("name");
-intProperty    age  = Person.intProperty("age");
+IntProperty    age  = Person.intProperty("age");
 ObjectProperty boss = Person.objectProperty("boss");
 ListProperty   employees = Person.listProperty("employees");
 
@@ -43,11 +43,25 @@ RealmList<Person> sameAge = Person.where(age.eq(age.from(boss)));
 RealmList<Person> tenOlder = Person.where(age.minus(age.from(boss)).gt(10));
 
 // Sub-queries (find all persons whose male emplyees have an average age less than 30)
-RealmList<Person> avgAge = Person.where(employees.where(sex.eq("male")).avg(age).lt(30));
+RealmList<Person> avgAge = Person.where(age.from(employees.where(sex.eq("male"))).avg().lt(30));
 
 
 // queries on RealmLists (so you only search for objects that are members of this list)
 RealmList<Person> youngEmployees = john.getEmplyees().where(age.lt(25));
+```
+
+### Aggregates
+
+The same syntax also makes it easy to do type safe aggregates:
+
+```java
+// Get query accessors for properties
+IntProperty age  = Person.intProperty("age");
+
+int sumAge = age.sum();
+int minAge = age.min();
+int maxAge = age.max();
+double averageAge = age.avg();
 ```
 
 ### Drawbacks
