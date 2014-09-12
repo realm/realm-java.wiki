@@ -44,4 +44,17 @@ Below is a side by side comparison of existing interface or functionality with a
 <td>OutOfMemoryError (this should probably be a parent class of a variety of types)</td>
 </tr>
 <tr><td colspan=2>Section: internals</td></tr>
+<tr>
+<td>Realm (see javadoc)
+</td>
+<td>Realm 
+    * I would not make the user pick the file for their Realms
+    * add
+    * remove
+    * find (possibly if we can’t add to RealmObject like on iOS)
+    * contains (possibly if we can’t add to RealmObject like on iOS)
+    * Separate any query related language from Realm concept.
+    * keep the transaction methods for iOS parity
+</td>
+</tr>
 </table>
