@@ -28,7 +28,7 @@ Below is a side by side comparison of existing interface or functionality with a
 <td>RealmClass (seems to much like java class type)</td>
 <td>RealmModel</td>
 </tr>
-<tr><td colspan=2>Section: exceptions</td></tr>
+<tr><td colspan=2><span style="color: #ffaa00; text-style: bold;">Section: exceptions</span></td></tr>
 <tr>
 <td colspan=2>The exception interface is a key way of communicating back to the user and should be heavily documented when public documentation on Android is provided.</td>
 </tr>
@@ -115,8 +115,6 @@ This handler concerns me.  I'm not entirely certain that for a first release we 
 </td>
 </tr>
 </table>
-
-Other general notes:
 
 <h3>Annotations + Inheritence</h3>
 Having to Annotate a class (RealmClass) and also inherit from RealmObject is too much work.
