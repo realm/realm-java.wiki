@@ -13,3 +13,6 @@ These goals imply the following practical elements for a first release of a prod
 * Ease of use through simplicity and intuitive APIs
 * Smaller tested is better than larger unreliable (MVP with emphasis on the V)
 
+<table>
+<tr><td>Col1</td><td>Col2</td></tr>
+</table>
