@@ -95,6 +95,19 @@ RealmEventHandler
 This handler concerns me.  I'm not entirely certain that for a first release we should concern ourselves so much with the transaction notifications that it seems to be suggesting.
 </td>
 </tr>
+<tr>
+<td>RealmQuery
+</td>
+<td>So, I'd like to propose two possible options:
+   <ol>
+     <li>Preferred:
+     </li>Acceptable:  If we must keep RealmQuery, I suggest we limit to these methods for a first release:  <ol>
+               <li>where()
+               <li>sortby()
+          </ol>
+   </ol>
+</td>
+</tr>
 </table>
 
 Other general notes:
