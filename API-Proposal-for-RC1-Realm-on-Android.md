@@ -67,4 +67,34 @@ Below is a side by side comparison of existing interface or functionality with a
 <td> RealmList
 <br> This RealmList should service the TableOrView functionality but also service as the RLMArray analog to iOS.
 </tr>
+<tr>
+<td>
+RealmArrayList
+<br>RealmList
+<br>RealmLinkList
+</td>
+<td>
+These should be eliminated in favor of the RealmList above.
+</td>
+</tr>
+<tr>
+<td>
+RealmProxy
+<br>RealmGetter
+</td>
+<td>
+These methods should be in a non-publicized package and hidden from the user.  I'd probably rename RealmGetter even so.
+</td>
+</tr>
 </table>
+
+Other general notes:
+
+<h3>Annotations + Inheritence</h3>
+Having to Annotate a class (RealmClass) and also inherit from RealmObject is too much work.
+Can we do one or the other and get the same outcome?  Or if we need both can we make
+the annotations only for the properties of the object?
+
+If RealmObject remains after that, the user shouldn’t have to think in terms of inside/outside
+Realm.  The point of the Realm is to make interaction with the database seamless.  This needs
+to be reality otherwise there is no value to the Realm paradigm.
