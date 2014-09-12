@@ -47,7 +47,7 @@ Below is a side by side comparison of existing interface or functionality with a
 <tr>
 <td>Realm (see javadoc)
 </td>
-<td>Realm 
+<td>Realm methods: 
     <ol>
     <li> add()
     <li> remove()
@@ -61,5 +61,10 @@ Below is a side by side comparison of existing interface or functionality with a
     <li> Keep the transaction methods for iOS parity
     </ol>
 </td>
+</tr>
+<td> RealmTableOrViewList (see javadoc)
+</td>
+<td> RealmList
+<br> This RealmList should service the TableOrView functionality but also service as the RLMArray analog to iOS.
 </tr>
 </table>
