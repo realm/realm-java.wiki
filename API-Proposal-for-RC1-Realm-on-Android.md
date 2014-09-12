@@ -1,5 +1,3 @@
-Standard Disclaimer:  I am not really aware of the business plans for Realm.  And it is difficult to predict the industry and API definition for Realm in a few days.
-
 For Realm's first release, these goals seem apparent:
 <br>Widespread adoption supported by:
 * Reliability of a well funded and highly exercised product
@@ -138,3 +136,5 @@ that...make any nesting and querying based on the RealmObject even if less perfo
 The long list of functions like equalTo, between, is hugely unappealing.  
 
 Without understanding it fully, I think there is some interesting Typing technology you have developed that maybe should go back in the build to allow a more fluent interface for comparisons and queries.  The only issue mentioned was hiding code from the user.  Which I don't think most people would mind too much as long as everything is reliable.  You could also take a variety of steps to be transparent in ways that would appease the developer's that care.
+
+<h5>Standard Disclaimer:  I am not really aware of the business plans for Realm.  And it is difficult to predict the industry and API definition for Realm in a few days.</h5>
