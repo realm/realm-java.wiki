@@ -100,12 +100,18 @@ This handler concerns me.  I'm not entirely certain that for a first release we 
 </td>
 <td>So, I'd like to propose two possible options:
    <ol>
-     <li>Preferred:
-     </li>Acceptable:  If we must keep RealmQuery, I suggest we limit to these methods for a first release:  <ol>
+     <li>Preferred:  Eliminate RealmQuery in favor Typing suggestion below.
+     <li>Acceptable:  If we must keep RealmQuery, I suggest we limit to these methods for a first release:  <ol>
                <li>where()
                <li>sortby()
           </ol>
    </ol>
+</td>
+</tr>
+<tr>
+<td>RealmMigration
+</td>
+<td>Eliminate:  This may sound rediculous, but I don't think this should be a RC1 priority.
 </td>
 </tr>
 </table>
@@ -124,3 +130,13 @@ to be reality otherwise there is no value to the Realm paradigm.
 <h3>Exceptions</h3>
 Publish the exception types and very very carefully let the user known when they will
 be thrown.  This is one of the main feedback mechanisms to the developer.
+
+<h3>Queries</h3>
+For a first release I would simplify RealmQuery to just where() and sortby() or get rid of it altogether.
+
+Also, on iOS you’re using the RealmObject for your queries.  So, for now I would try to parity
+that...make any nesting and querying based on the RealmObject even if less performant in phase 1.
+
+The long list of functions like equalTo, between, is hugely unappealing.  
+
+Without understanding it fully, I think there is some interesting Typing technology you have developed that maybe should go back in the build to allow a more fluent interface for comparisons and queries.  The only issue mentioned was hiding code from the user.  Which I don't think most people would mind too much as long as everything is reliable.  You could also take a variety of steps to be transparent in ways that would appease the developer's that care.
