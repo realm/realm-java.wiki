@@ -18,11 +18,11 @@ Below is a side by side comparison of existing interface or functionality with a
 <table>
 <td>Existing</td>
 <td>Proposed</td>
-<tr><td>annotations</td></tr>
+<tr><td colspan=2>annotations</td></tr>
 <tr>
 <td>RealmClass (seems to much like java class type)</td>
 <td>RealmModel</td>
 </tr>
-<tr><td>exceptions</td></tr>
-<tr><td>internals</td></tr>
+<tr><td colspan=2>exceptions</td></tr>
+<tr><td colspan=2>internals</td></tr>
 </table>
