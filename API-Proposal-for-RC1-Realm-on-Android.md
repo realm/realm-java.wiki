@@ -13,11 +13,15 @@ These goals imply the following practical elements for a first release of a prod
 * Ease of use through simplicity and intuitive APIs
 * Smaller tested is better than larger unreliable (MVP with emphasis on the V)
 
+Below is a side by side comparison of existing interface or functionality with a proposal for change...
+
 <table>
+<td>Existing</td>
+<td>Proposed</td>
 <tr><td>annotations</td></tr>
 <tr>
-<td></td>
-<td></td>
+<td>RealmClass (seems to much like java class type)</td>
+<td>RealmModel</td>
 </tr>
 <tr><td>exceptions</td></tr>
 <tr><td>internals</td></tr>
