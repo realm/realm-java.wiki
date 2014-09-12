@@ -21,12 +21,12 @@ Below is a side by side comparison of existing interface or functionality with a
 <td><h5>Proposed</h5></td>
 <tr><td colspan=2><h5>Section: annotations</h5></td></tr>
 <tr>
-<td>Ignore</td>
-<td>Ignore</td>
+<td>@Ignore</td>
+<td>@Ignore (keep it)</td>
 </tr>
 <tr>
-<td>RealmClass (seems to much like java class type)</td>
-<td>RealmModel</td>
+<td>@RealmClass (seems to much like java class type)</td>
+<td>@RealmModel</td>
 </tr>
 <tr><td colspan=2><h5>Section: exceptions</h5></td></tr>
 <tr>
