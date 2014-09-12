@@ -15,6 +15,7 @@ These goals imply the following practical elements for a first release of a prod
 
 Below is a side by side comparison of existing interface or functionality with a proposal for change...
 
+<h3>API proposed changes</h3>
 <table>
 <td>Existing</td>
 <td>Proposed</td>
@@ -86,6 +87,14 @@ RealmProxy
 These methods should be in a non-publicized package and hidden from the user.  I'd probably rename RealmGetter even so.
 </td>
 </tr>
+<tr>
+<td>
+RealmEventHandler
+</td>
+<td>
+This handler concerns me.  I'm not entirely certain that for a first release we should concern ourselves so much with the transaction notifications that it seems to be suggesting.
+</td>
+</tr>
 </table>
 
 Other general notes:
@@ -98,3 +107,7 @@ the annotations only for the properties of the object?
 If RealmObject remains after that, the user shouldn’t have to think in terms of inside/outside
 Realm.  The point of the Realm is to make interaction with the database seamless.  This needs
 to be reality otherwise there is no value to the Realm paradigm.
+
+<h3>Exceptions</h3>
+Publish the exception types and very very carefully let the user known when they will
+be thrown.  This is one of the main feedback mechanisms to the developer.
