@@ -17,8 +17,8 @@ Below is a side by side comparison of existing interface or functionality with a
 
 <h3>API proposed changes</h3>
 <table>
-<td>Existing</td>
-<td>Proposed</td>
+<td><h5>Existing</h5></td>
+<td><h5>Proposed</h5></td>
 <tr><td colspan=2>Section: annotations</td></tr>
 <tr>
 <td>Ignore</td>
@@ -44,7 +44,7 @@ Below is a side by side comparison of existing interface or functionality with a
 <td>OutOfMemoryError</td>
 <td>OutOfMemoryError (this should probably be a parent class of a variety of types)</td>
 </tr>
-<tr><td colspan=2>Section: internals</td></tr>
+<tr><td colspan=2><h5>Section: internals</h5></td></tr>
 <tr>
 <td>Realm (see javadoc)
 </td>
