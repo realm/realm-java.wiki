@@ -1,15 +1,14 @@
 Standard Disclaimer:  I am not really aware of the business plans for Realm.  And it is difficult to predict the industry and API definition for Realm in a few days.
 
-For Realm, these business goals seem apparent:
-<br>**Corporate technology sales**
-<br>Widespread adoption supported by
+For Realm's first release, these goals seem apparent:
+<br>**Widespread adoption supported by**
 * Reliability of a well funded and highly exercised product
 * Usability
 * Multiplatform solution
 * Performance
 * Leadership in data storage evolution (current best practices/trends)
 
-These goals imply the following practical elements for a first release of a product:
+The above goals imply the following practical elements for a first release of a product:
 * Relative parity between iOS and Android
 * Ease of use through simplicity and intuitive APIs
 * Smaller tested is better than larger unreliable (MVP with emphasis on the V)
