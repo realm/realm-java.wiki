@@ -48,13 +48,18 @@ Below is a side by side comparison of existing interface or functionality with a
 <td>Realm (see javadoc)
 </td>
 <td>Realm 
-    * I would not make the user pick the file for their Realms
-    * add
-    * remove
-    * find (possibly if we can’t add to RealmObject like on iOS)
-    * contains (possibly if we can’t add to RealmObject like on iOS)
-    * Separate any query related language from Realm concept.
-    * keep the transaction methods for iOS parity
+    <ol>
+    <li> add()
+    <li> remove()
+    <li> find (only if we can’t add to RealmObject like on iOS)
+    <li> contains()
+    </ol>
+    <br>General:
+    <ol>
+    <li> I would not make the user pick the file for their Realms
+    <li> Separate any query related language from Realm concept.
+    <li> Keep the transaction methods for iOS parity
+    </ol>
 </td>
 </tr>
 </table>
