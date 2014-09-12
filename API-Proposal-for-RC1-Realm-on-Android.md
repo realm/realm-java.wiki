@@ -136,4 +136,6 @@ Without understanding it fully, I heard there is Typing technology you have deve
 
 The fact that parity would be lost here to me would be worth it so that we wouldn't have to build an analogous NSPredicate in Java and we could offer easy to use functionality for building comparisons, nested queries (if supported in RC1) and other query related functionality.
 
+---
+
 Standard Disclaimer:  I am not really aware of the business plans for Realm.  And it is difficult to predict the industry and properly plan an API definition for Realm in the short time provided--this page is just a proposal.
