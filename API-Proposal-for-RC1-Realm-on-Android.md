@@ -1,7 +1,7 @@
 Standard Disclaimer:  I am not really aware of the business plans for Realm.  And it is difficult to predict the industry and API definition for Realm in a few days.
 
 For Realm's first release, these goals seem apparent:
-<br>Widespread adoption supported by
+<br>Widespread adoption supported by:
 * Reliability of a well funded and highly exercised product
 * Usability
 * Multiplatform solution
