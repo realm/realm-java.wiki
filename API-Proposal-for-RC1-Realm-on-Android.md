@@ -18,11 +18,30 @@ Below is a side by side comparison of existing interface or functionality with a
 <table>
 <td>Existing</td>
 <td>Proposed</td>
-<tr><td colspan=2>annotations</td></tr>
+<tr><td colspan=2>Section: annotations</td></tr>
+<tr>
+<td>Ignore</td>
+<td>Ignore</td>
+</tr>
 <tr>
 <td>RealmClass (seems to much like java class type)</td>
 <td>RealmModel</td>
 </tr>
-<tr><td colspan=2>exceptions</td></tr>
-<tr><td colspan=2>internals</td></tr>
+<tr><td colspan=2>Section: exceptions</td></tr>
+<tr>
+<td colspan=2>The exception interface is a key way of communicating back to the user and should be heavily documented when public documentation on Android is provided.</td>
+</tr>
+<tr>
+<td>IllegalMixedTypeException</td>
+<td>IllegalMixedTypeException (not my favorite name but its difficult to make descriptive exception lists)</td>
+</tr>
+<tr>
+<td>IOException</td>
+<td>This should be changed if possible because it is too much like standard lib</td>
+</tr>
+<tr>
+<td>OutOfMemoryError</td>
+<td>OutOfMemoryError (this should probably be a parent class of a variety of types)</td>
+</tr>
+<tr><td colspan=2>Section: internals</td></tr>
 </table>
