@@ -14,5 +14,11 @@ These goals imply the following practical elements for a first release of a prod
 * Smaller tested is better than larger unreliable (MVP with emphasis on the V)
 
 <table>
-<tr><td>Col1</td><td>Col2</td></tr>
+<tr><td>annotations</td></tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr><td>exceptions</td></tr>
+<tr><td>internals</td></tr>
 </table>
