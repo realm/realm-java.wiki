@@ -19,7 +19,7 @@ Below is a side by side comparison of existing interface or functionality with a
 <table>
 <td><h5>Existing</h5></td>
 <td><h5>Proposed</h5></td>
-<tr><td colspan=2>Section: annotations</td></tr>
+<tr><td colspan=2><h5>Section: annotations</h5></td></tr>
 <tr>
 <td>Ignore</td>
 <td>Ignore</td>
