@@ -24,7 +24,7 @@ Below is a side by side comparison of existing interface or functionality with a
 </tr>
 <tr>
 <td>@RealmClass (implies some kind of Class type)</td>
-<td>@RealmModel</td>
+<td>@RealmModel (for these annotations I would somewhat parity Jackson or GSON JSON annotations)</td>
 </tr>
 <tr><td colspan=2><h5>Section: exceptions</h5></td></tr>
 <tr>
