@@ -109,3 +109,26 @@ List joes = userDao.queryBuilder().where(Properties.FirstName.eq("Joe")).list();
 @rrrlasse : What if "and" worked like this: `RealmList<Person> teens = Person.where(and(age.gt(13), age.lt(19)));`
 
 @astigsen : I am not sure it will be a good idea to create a standalone `and()` method. It is such a generic name that you never know if it will conflict with someone else's usage.
+
+### Complexities...
+
+Side Note:  Would ideally like to use the GreenDao generated fields.
+
+Things determined to be necessary:
+*  Some kind of RealmQuery/QueryExpression object that builds the query request parameters/language
+*  Remove where() from Realm class.
+*  The Property classes (e.g. IntProperty) require a Realm instance or a Context.  
+This is slightly annoying but not unexpected.  
+
+Thought provoking points:
+*  Creating a Property requires a static method
+*  Do we use the RealmQuery object or refer to the TableQuery from the Property objects
+*  Do we have the [Type]Properties pass around RealmQueries
+*  Do we want to have the QueryExpression distill itself for a call or incrementally call the Realm.  For performance, 
+ideally would rather minimize queries made.  But in some cases there is a need for a query before the where().
+*  There are some static methods required in the RealmObject such as find/where which pose a substantial complexity 
+on RealmObjects.  Ideally realm objects would be simple.
+*  The from() is unique in that it can be called on a QueryExpression or a List<RealmObject>
+*  The case poses some complexity because you can effectively pull a result scanned over the
+entire space of "boss": RealmList<Person> jboss = Person.where(name.from(boss).beginWith("J"));
+It may be initially necessary to limit the user on this flexibility.
