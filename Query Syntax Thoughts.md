@@ -111,6 +111,7 @@ List joes = userDao.queryBuilder().where(Properties.FirstName.eq("Joe")).list();
 @astigsen : I am not sure it will be a good idea to create a standalone `and()` method. It is such a generic name that you never know if it will conflict with someone else's usage.
 
 ### Complexities...
+@robert.waldrop
 
 Side Note:  Would ideally like to use the GreenDao generated fields.
 
