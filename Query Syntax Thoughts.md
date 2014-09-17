@@ -33,7 +33,7 @@ RealmList<Person> teens = Person.where(age.between(13, 19))); // shortcut for sa
 RealmList<Person> johns  = Person.where(boss.eq(john));
 RealmList<Person> noBoss = Person.where(boss.isNull());
 
-// queries into sub-objects
+// queries into sub-objects (assumption:  find persons whose bosses all begin with the letter "J")
 RealmList<Person> jboss = Person.where(name.from(boss).beginWith("J"));
 
 // comparing properties (find persons same age as their boss)
@@ -130,6 +130,4 @@ ideally would rather minimize queries made.  But in some cases there is a need f
 *  There are some static methods required in the RealmObject such as find/where which pose a substantial complexity 
 on RealmObjects.  Ideally realm objects would be simple.
 *  The from() is unique in that it can be called on a QueryExpression or a List<RealmObject>
-*  The case poses some complexity because you can effectively pull a result scanned over the
-entire space of "boss": RealmList<Person> jboss = Person.where(name.from(boss).beginWith("J"));
-It may be initially necessary to limit the user on this flexibility.
+*  There are obviously situations where nested complexity can be high and this could pose challenges for testing and performance e.g.  Person.where(name.from(Dog.where(name.from(Person.where(age.gt(age.from(Person.where(name.endsWith("a"))))))));
