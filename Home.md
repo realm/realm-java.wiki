@@ -1,1 +1,1 @@
-Welcome to the tightdb_java2 wiki!
+.
