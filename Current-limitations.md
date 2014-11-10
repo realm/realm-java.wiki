@@ -1,3 +1,5 @@
+Below will be moved to the docs on realm.io. But be better explained with workarounds.
+
 ## Current Limitations
 - You can only create an object in Realm. You can't add a "standalone" object.
 - NULL values are not supported (add an additional isNULL field instead)
