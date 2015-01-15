@@ -5,6 +5,6 @@
 Welcome to the wiki for Realm-Java which contains information only relevant to the developers of Realm-Java.
 
 ## Guidelines for developers of Realm
-* [Issues tags](wiki/issues-tags) 
+* [Issue tags](wiki/issue-tags) 
 
  
