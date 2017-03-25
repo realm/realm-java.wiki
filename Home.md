@@ -1,4 +1,4 @@
-**THE DOCUMENTATION FOR REALM IS AVAILABLE AT [realm.io/docs/java](http://realm.io/docs/java)**
+**THE DOCUMENTATION FOR REALM IS AVAILABLE AT [realm.io/docs/java/latest](https://realm.io/docs/java/latest/)**
 
 ***
 
