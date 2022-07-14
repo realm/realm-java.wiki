@@ -62,7 +62,7 @@ This will trigger the automated release process on CI. Once complete you will se
     > vim CHANGELOG.md
     > git add CHANGELOG.md
     > git commit -m "Prepare next dev iteration"
-    > git push releases
+    > git push origin releases
 ```
 
 We release SNAPSHOT's directly from the releases branch, so we need to bump the patch version and append `-SNAPSHOT`. I.e. if the version released was `10.0.0`, the new version should be `10.0.1-SNAPSHOT`. Add a new changelog entry with the next version and date placeholder `10.0.1 (YYYY-MM-DD)`.
