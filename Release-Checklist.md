@@ -104,3 +104,6 @@ The release on maven central is not fully automated yet on Realm-java. It requir
 
 
 12) Celebrate 🎉 
+
+## Troubleshooting 🔨 
+- In case you end up in a half-successful release (i.e the docs/tests passes but the S3 or maven upload fails) you can use this template PR to replay only necessary parts without creating a new Git tag https://github.com/realm/realm-java/pull/7704
