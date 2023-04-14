@@ -9,13 +9,13 @@ This document describes how to prepare a branch for release. Most of a release i
     > git pull
 ```
 
-2) Only for major an minor releases (not patch releases), merge master
+2) Only for major an minor releases (not patch releases), merge main
 
 ```
-    > git checkout master
+    > git checkout main
     > git pull
     > git checkout releases
-    > git merge master
+    > git merge main
 ```
 
 3) Update release date in `CHANGELOG.md`
@@ -68,15 +68,15 @@ This will trigger the automated release process on CI. Once complete you will se
 We release SNAPSHOT's directly from the releases branch, so we need to bump the patch version and append `-SNAPSHOT`. I.e. if the version released was `10.0.0`, the new version should be `10.0.1-SNAPSHOT`. Add a new changelog entry with the next version and date placeholder `10.0.1 (YYYY-MM-DD)`.
 
 
-9) Merge releases to master (only relevant for major/minor builds)
+9) Merge releases to main (only relevant for major/minor builds)
 
 ```
-    > git checkout master
+    > git checkout main
     > git merge releases
     > # Fix merge conflicts in version.txt
 ```
 
-10) Prepare next dev iteration on master
+10) Prepare next dev iteration on main
 
 ```
     > vim version.txt
@@ -84,7 +84,7 @@ We release SNAPSHOT's directly from the releases branch, so we need to bump the 
     > vim CHANGELOG.md
     > git add CHANGELOG.md
     > git commit -m "Prepare next dev iteration"
-    > git push origin releases
+    > git push origin main
 ```
 
 We release next minor versions from the master branch, so we need to bump the minor version and append `-SNAPSHOT`. I.e. if the version released was `10.0.0`, the new version should be `10.1.0-SNAPSHOT`. This is true even if we did a patch release. So if we released 10.0.3 from the `releases` branch, the version on master should still be `10.1.0`. Add a new changelog entry with the next version and date placeholder `10.1.0 (YYYY-MM-DD)`.
